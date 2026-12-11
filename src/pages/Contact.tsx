@@ -119,12 +119,6 @@ export const Contact: React.FC = () => {
                   <div className="mt-1 max-w-xs font-medium leading-relaxed text-[#111111]">{COMPANY_CONFIG.address}</div>
                 </div>
               </div>
-              <div className="flex items-start gap-3">
-                <div>
-                  <div className="text-xs font-medium text-[#667085]">Business Hours</div>
-                  <div className="mt-1 font-medium text-[#111111]">{COMPANY_CONFIG.hours}</div>
-                </div>
-              </div>
             </div>
           </aside>
 

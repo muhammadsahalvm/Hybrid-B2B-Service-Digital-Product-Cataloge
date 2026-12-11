@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowDownRight, ArrowRight, Check, Compass, Network, ShieldCheck, Sparkles, Target, Wrench } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, Compass, Network, ShieldCheck, Sparkles, Target, Wrench } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { BRANDS, CATEGORIES, COMPANY_CONFIG, PRODUCTS } from '../data/catalog';
 import { VALUE_PROPOSITIONS } from '../data/company';

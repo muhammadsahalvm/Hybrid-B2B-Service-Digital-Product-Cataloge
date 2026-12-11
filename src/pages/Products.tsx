@@ -227,8 +227,7 @@ export const Products: React.FC = () => {
             {SERVICES.map((service) => (
               <Link
                 key={service.slug}
-                to="/contact"
-                state={{ serviceTitle: service.title }}
+                to={`/services/${service.slug}`}
                 className="group relative h-[190px] overflow-hidden rounded-lg bg-[#081529] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:h-[205px]"
               >
                 <div className="absolute inset-0 overflow-hidden">

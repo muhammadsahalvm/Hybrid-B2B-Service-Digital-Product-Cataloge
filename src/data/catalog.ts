@@ -18,6 +18,7 @@ export interface StaticService {
   id: number;
   title: string;
   slug: string;
+  category_slug: string;
   short_description: string;
   detailed_description: string;
   typical_applications: string;
@@ -58,12 +59,12 @@ export const COMPANY_CONFIG = {
     "The company focuses on the supply, installation and integration of security, communication and networking systems designed to support modern building and business requirements. We approach each requirement with an emphasis on understanding the customer's needs, selecting suitable technology and delivering properly integrated solutions. Our objective is to provide dependable systems that support security, communication and efficient day-to-day operations.",
   expertiseSummary:
     'Our areas of expertise include CCTV surveillance, access control, audio and video intercom, public address systems, Wi-Fi and networking, and structured cabling infrastructure.',
-  email: 'info@example.com',
-  phone: '+91 8714196266',
-  address: '[Company Office Address — To Be Updated]',
+  email: 'Info@novatechnologies.co.in',
+  phone: '+91 85940 16276',
+  address: 'Kolayil House, Velikkad Post, Mundur-II, Palakkad, Kerala, 678592',
   hours: '[To Be Confirmed]',
   // Connected WhatsApp destination number (E.164 digits without +). Can also be set via VITE_WHATSAPP_NUMBER.
-  whatsappNumber: (import.meta.env.VITE_WHATSAPP_NUMBER as string) || '918714196266',
+  whatsappNumber: (import.meta.env.VITE_WHATSAPP_NUMBER as string) || '918594016276',
 };
 
 export const CATEGORIES: StaticCategory[] = [
@@ -143,6 +144,7 @@ export const SERVICES: StaticService[] = [
     id: 1,
     title: 'CCTV Surveillance Systems',
     slug: 'cctv-surveillance-systems',
+    category_slug: 'cctv-systems',
     short_description:
       'CCTV surveillance solutions designed to improve security and monitoring across commercial, industrial and residential properties.',
     detailed_description:
@@ -155,6 +157,7 @@ export const SERVICES: StaticService[] = [
     id: 2,
     title: 'Access Control & Biometric Systems',
     slug: 'access-control-biometric-systems',
+    category_slug: 'access-control-biometrics',
     short_description:
       'Access control solutions that help organizations manage and monitor entry to buildings, rooms and restricted areas.',
     detailed_description:
@@ -167,6 +170,7 @@ export const SERVICES: StaticService[] = [
     id: 3,
     title: 'Audio & Video Intercom Systems',
     slug: 'audio-video-intercom-systems',
+    category_slug: 'audio-video-intercom',
     short_description:
       'Audio and video intercom solutions enabling communication between entrances, reception areas, security points and internal locations.',
     detailed_description:
@@ -179,6 +183,7 @@ export const SERVICES: StaticService[] = [
     id: 4,
     title: 'Public Address Systems',
     slug: 'public-address-systems',
+    category_slug: 'public-address-systems',
     short_description:
       'Public address solutions for clear audio communication across commercial buildings, workplaces and other facilities.',
     detailed_description:
@@ -191,6 +196,7 @@ export const SERVICES: StaticService[] = [
     id: 5,
     title: 'Wi-Fi & Networking Systems',
     slug: 'wifi-networking-systems',
+    category_slug: 'networking-wifi',
     short_description:
       'Networking and Wi-Fi infrastructure to support reliable connectivity across offices, commercial spaces and other facilities.',
     detailed_description:
@@ -203,6 +209,7 @@ export const SERVICES: StaticService[] = [
     id: 6,
     title: 'Structured Cabling Systems',
     slug: 'structured-cabling-systems',
+    category_slug: 'structured-cabling-systems',
     short_description:
       'Structured cabling solutions forming the physical foundation of communication and data networks.',
     detailed_description:

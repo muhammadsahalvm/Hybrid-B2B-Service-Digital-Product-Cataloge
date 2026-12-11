@@ -119,8 +119,9 @@ export const Home: React.FC = () => {
       <section className="overflow-hidden border-b border-[#E5E7EB] bg-white" aria-label="Brands we supply">
         <div className="brand-marquee-track mx-auto flex w-max items-stretch">
           {[...BRANDS, ...BRANDS].map((brand, index) => (
-            <Link key={`${brand.slug}-${index}`} to={`/products?brand=${brand.slug}`} tabIndex={index >= BRANDS.length ? -1 : undefined} aria-hidden={index >= BRANDS.length} className="flex h-[68px] min-w-[140px] items-center justify-center px-6 py-3 transition-opacity hover:opacity-100 sm:min-w-[170px]">
-              <BrandLogo brandSlug={brand.slug} brandName={brand.name} className="h-8 w-24 opacity-65 grayscale transition-all hover:opacity-100 hover:grayscale-0" />
+            <Link key={`${brand.slug}-${index}`} to={`/products?brand=${brand.slug}`} tabIndex={index >= BRANDS.length ? -1 : undefined} aria-hidden={index >= BRANDS.length} className="group flex h-[68px] min-w-[160px] items-center justify-center gap-3 px-5 py-3 transition-opacity hover:opacity-100 sm:min-w-[185px]">
+              <BrandLogo brandSlug={brand.slug} brandName={brand.name} className="h-7 w-8 opacity-65 grayscale transition-all group-hover:opacity-100 group-hover:grayscale-0" />
+              <span className="whitespace-nowrap text-[11px] font-semibold tracking-wide text-[#98A2B3] transition-colors group-hover:text-[#555E6B]">{brand.name}</span>
             </Link>
           ))}
         </div>
@@ -162,11 +163,10 @@ export const Home: React.FC = () => {
           </div>
 
           <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((service, index) => (
+            {SERVICES.map((service) => (
               <Link
                 key={service.slug}
-                to="/contact"
-                state={{ serviceTitle: service.title }}
+                to={`/services/${service.slug}`}
                 className="group relative h-[190px] overflow-hidden rounded-lg bg-[#081529] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:h-[205px]"
               >
                 <div className="absolute inset-0 overflow-hidden">

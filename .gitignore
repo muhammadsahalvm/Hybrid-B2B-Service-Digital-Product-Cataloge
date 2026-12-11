@@ -5,13 +5,3 @@ dist/
 .DS_Store
 *.log
 
-# Python / Django
-backend/.venv/
-.venv/
-__pycache__/
-*.py[cod]
-*$py.class
-backend/db.sqlite3
-backend/media/
-backend/staticfiles/
-*.sqlite3
