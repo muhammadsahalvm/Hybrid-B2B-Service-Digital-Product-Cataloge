@@ -1,257 +1,134 @@
 import React from 'react';
-import { Target, Compass, ShieldCheck, Cpu, Users, Headset, ArrowRight } from 'lucide-react';
-import { SectionHeading } from '../components/SectionHeading';
-import { CTASection } from '../components/CTASection';
-import { Button } from '../components/Button';
-import { OUR_APPROACH_STEPS, VALUE_PROPOSITIONS } from '../data/company';
+import { ArrowDownRight, ArrowRight, Check, Compass, Network, ShieldCheck, Sparkles, Target, Wrench } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { BRANDS, CATEGORIES, COMPANY_CONFIG, PRODUCTS } from '../data/catalog';
+import { VALUE_PROPOSITIONS } from '../data/company';
 
-const VALUE_ICON_MAP = {
-  ShieldCheck,
-  Cpu,
-  Users,
-  Headset,
-};
+const valueIcons = [ShieldCheck, Network, Target, Wrench];
 
-export const About: React.FC = () => {
-  return (
-    <div>
-      {/* SECTION 1 – PAGE HERO */}
-      <section className="relative bg-[#14171C] text-white overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src="/images/ind-commercial.jpg"
-            alt="Modern commercial building infrastructure"
-            className="w-full h-full object-cover object-center"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(95deg, rgba(11,31,58,0.93) 0%, rgba(11,31,58,0.82) 55%, rgba(11,31,58,0.55) 100%)',
-            }}
-          />
+export const About: React.FC = () => (
+  <div className="overflow-hidden bg-[#F4F6FB] text-[#171923]">
+    <section className="px-4 pb-12 pt-7 sm:px-6 sm:pb-16 lg:px-8 lg:pt-10">
+      <div className="mx-auto max-w-[1120px] rounded-[26px] border border-[#E7EAF2] bg-white p-5 shadow-[0_18px_60px_rgba(28,39,74,0.07)] sm:p-8 lg:p-10">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <p className="text-xs font-semibold text-[#687083]">About Nova</p>
+          <Link to="/contact" className="inline-flex items-center gap-2 rounded-full border border-[#E7EAF2] px-4 py-2 text-xs font-semibold text-[#31364A] transition-colors hover:border-[#3747B8] hover:text-[#3747B8]">
+            Talk to our team <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
+        <div className="mt-7 grid items-end gap-6 md:grid-cols-[1fr_0.85fr]">
+          <h1 className="max-w-[570px] text-4xl font-extrabold leading-[1.02] tracking-[-0.045em] sm:text-5xl lg:text-[62px]">
+            Our Story, Vision,<br />and <span className="text-[#3747B8]">Values</span>
+          </h1>
+          <p className="max-w-md text-sm leading-relaxed text-[#697184] sm:pb-1 sm:text-base">
+            We bring dependable technology and thoughtful integration together to help modern spaces work better.
+          </p>
+        </div>
+        <div className="relative mt-7 overflow-hidden rounded-2xl bg-[#E9ECF2]">
+          <img src="/images/about-engineering.jpg" alt="Technology infrastructure planning and engineering" className="h-[210px] w-full object-cover grayscale-[35%] sm:h-[300px] lg:h-[360px]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#11182A]/25 via-transparent to-transparent" />
+          <a href="#our-story" aria-label="Read our story" className="absolute bottom-4 right-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#3747B8] text-white shadow-lg transition-colors hover:bg-[#26358F] sm:bottom-6 sm:right-6 sm:h-14 sm:w-14">
+            <ArrowDownRight className="h-6 w-6" />
+          </a>
+        </div>
+      </div>
+    </section>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
-          <div className="max-w-2xl animate-fade-up">
-            <div className="inline-flex items-center gap-2 mb-4">
-              <span className="h-[2px] w-5 bg-[#F95715]" aria-hidden="true" />
-              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F95715]">
-                About Us
-              </span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.15]">
-              Building Better Connections Through Technology.
-            </h1>
-            <p className="mt-4 text-base sm:text-lg text-[#C6D3E3] leading-relaxed">
-              Dedicated to supplying dependable electronics and low-voltage systems for modern
-              commercial, institutional, and industrial spaces.
+    <section id="our-story" className="px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
+      <div className="mx-auto grid max-w-[1120px] gap-5 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="relative isolate overflow-hidden rounded-[22px] bg-[#0B1F3A] p-6 text-white sm:p-8">
+          <img src="/images/cat-cctv.jpg" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-br from-[#0B1F3A]/90 via-[#243D7A]/65 to-[#3747B8]/45" />
+          <div className="absolute -right-14 -top-16 h-48 w-48 rounded-full border-[30px] border-white/[0.06]" />
+          <div className="relative">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white"><Sparkles className="h-5 w-5" /></span>
+            <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.2em] text-white/90 [text-shadow:0_1px_3px_rgba(0,0,0,0.65)]">Our story</p>
+            <p className="mt-2 max-w-xl text-sm font-medium leading-relaxed text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.75)] sm:text-base">
+              Nova focuses on supplying, installing and integrating security, communication and networking systems. We listen to customer requirements, select suitable technology and coordinate solutions that support secure, connected day-to-day operations.
             </p>
           </div>
         </div>
-      </section>
-
-      {/* SECTION 2 – COMPANY OVERVIEW (Two-column layout) */}
-      <section className="py-16 lg:py-24 bg-white border-b border-[#E6ECF2]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            <div className="lg:col-span-5">
-              <SectionHeading
-                eyebrow="Company Overview"
-                title="Focused on Electronics & Low-Voltage Excellence."
-              />
-              <div className="mt-6 rounded-lg overflow-hidden border border-[#E2E8F0] aspect-[4/3] bg-[#ECEEF0]">
-                <img
-                  src="/images/about-engineering.jpg"
-                  alt="ELV distribution systems and technical planning"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 lg:pt-8 space-y-5 text-base text-[#181B20] leading-relaxed">
-              <p>
-                <strong className="text-[#14171C]">Nova Technologies and Trading</strong> operates
-                as a specialized B2B supplier of electronics and Extra-Low Voltage (ELV) technology
-                products. We bridge the gap between system specifications and dependable field
-                hardware for contractors, integrators, and facility operators.
-              </p>
-              <p className="text-[#5F6672]">
-                Modern buildings rely on an interconnected backbone of IP surveillance, access
-                control, structured copper and fiber cabling, active networking, audio visual
-                communication, and life-safety electronics. Selecting compatible, durable
-                components across these disciplines is essential to project longevity.
-              </p>
-              <p className="text-[#5F6672]">
-                Our approach emphasizes clarity, product quality, and responsive commercial
-                coordination—helping project teams source the right hardware efficiently without
-                unnecessary complexity.
-              </p>
-
-              <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-4 rounded-lg bg-[#ECEEF0] border border-[#E2E8F0]">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#F95715]">
-                    Core Focus
-                  </div>
-                  <div className="mt-1 font-bold text-[#14171C]">
-                    ELV &amp; Infrastructure Supply
-                  </div>
-                  <p className="mt-1 text-xs text-[#5F6672]">
-                    Surveillance, Access, Cabling, Switching, AV, Intercom &amp; Safety.
-                  </p>
-                </div>
-                <div className="p-4 rounded-lg bg-[#ECEEF0] border border-[#E2E8F0]">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#F95715]">
-                    Business Model
-                  </div>
-                  <div className="mt-1 font-bold text-[#14171C]">
-                    B2B Commercial Partner
-                  </div>
-                  <p className="mt-1 text-xs text-[#5F6672]">
-                    Tailored quotations, project BOQ alignment, and technical support.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div className="rounded-[22px] bg-white p-6 sm:p-8">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#3747B8]">Who we are</p>
+          <h2 className="mt-3 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">Practical technology, thoughtfully connected.</h2>
+          <p className="mt-4 text-sm leading-relaxed text-[#697184]">{COMPANY_CONFIG.heroDescription}</p>
+          <p className="mt-3 text-sm leading-relaxed text-[#697184]">We work across surveillance, access, communications and networking—helping customers bring the right systems together for their buildings and operations.</p>
+          <Link to="/products" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#3747B8] hover:text-[#26358F]">
+            Explore our solutions <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
-      </section>
+      </div>
+    </section>
 
-      {/* SECTION 3 – MISSION AND VISION */}
-      <section className="py-16 lg:py-24 bg-[#ECEEF0]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Purpose & Direction"
-            title="Our Mission & Vision"
-            align="center"
-            className="mb-12"
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-            {/* Mission */}
-            <div className="bg-white border border-[#E2E8F0] rounded-lg p-8 lg:p-10 flex flex-col justify-between shadow-2xs">
-              <div>
-                <div className="w-12 h-12 rounded-md bg-[#F95715]/10 text-[#F95715] flex items-center justify-center mb-6">
-                  <Target className="w-6 h-6" />
-                </div>
-                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F95715]">
-                  Our Mission
-                </span>
-                <h3 className="mt-2 text-2xl font-bold text-[#14171C] leading-snug">
-                  “To provide dependable technology products and solutions that support modern
-                  infrastructure and business needs.”
-                </h3>
-              </div>
-              <div className="mt-8 pt-5 border-t border-[#F0F3F7] text-sm text-[#5F6672]">
-                Grounded in practical engineering compatibility and consistent product availability.
-              </div>
-            </div>
-
-            {/* Vision */}
-            <div className="bg-[#14171C] text-white border border-[#14171C] rounded-lg p-8 lg:p-10 flex flex-col justify-between shadow-sm">
-              <div>
-                <div className="w-12 h-12 rounded-md bg-white/10 text-[#F95715] flex items-center justify-center mb-6">
-                  <Compass className="w-6 h-6" />
-                </div>
-                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F95715]">
-                  Our Vision
-                </span>
-                <h3 className="mt-2 text-2xl font-bold text-white leading-snug">
-                  “To become a trusted technology partner through quality, reliability and
-                  customer-focused service.”
-                </h3>
-              </div>
-              <div className="mt-8 pt-5 border-t border-white/12 text-sm text-[#B8C6D8]">
-                Built on transparent B2B relationships and long-term operational trust.
-              </div>
-            </div>
+    <section aria-label="Nova at a glance" className="px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
+      <div className="mx-auto grid max-w-[1120px] grid-cols-1 overflow-hidden rounded-2xl border border-[#DCE1ED] bg-white sm:grid-cols-3">
+        {[
+          { value: `${BRANDS.length}+`, label: 'Brands represented' },
+          { value: `${PRODUCTS.length}+`, label: 'Products in our catalog' },
+          { value: `${CATEGORIES.length}+`, label: 'Technology categories' },
+        ].map((stat, index) => (
+          <div key={stat.label} className={`flex items-center gap-4 px-6 py-5 sm:justify-center sm:py-6 ${index > 0 ? 'border-t border-[#E8EAF1] sm:border-l sm:border-t-0' : ''}`}>
+            <p className="text-3xl font-extrabold tracking-tight text-[#3747B8] sm:text-4xl">{stat.value}</p>
+            <p className="max-w-[110px] text-xs font-medium leading-snug text-[#697184]">{stat.label}</p>
           </div>
+        ))}
+      </div>
+    </section>
+
+    <section className="px-4 py-7 sm:px-6 sm:py-12 lg:px-8">
+      <div className="mx-auto grid max-w-[1120px] gap-4 md:grid-cols-2">
+        <article className="rounded-[22px] border border-[#E7EAF2] bg-white p-6 sm:p-8">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EEF0FF] text-[#3747B8]"><Compass className="h-5 w-5" /></span>
+          <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#3747B8]">Our vision</p>
+          <h2 className="mt-2 text-2xl font-extrabold tracking-tight">A trusted technology partner for every space.</h2>
+          <p className="mt-3 text-sm leading-relaxed text-[#697184]">To earn lasting trust through quality, reliability and customer-focused service—supporting safer, more connected environments.</p>
+        </article>
+        <article className="relative min-h-[230px] overflow-hidden rounded-[22px] bg-[#DDE2EA]">
+          <img src="/images/studio-networking.jpg" alt="Network infrastructure that connects modern spaces" loading="lazy" className="absolute inset-0 h-full w-full object-cover grayscale-[25%]" />
+          <div className="absolute inset-0 bg-gradient-to-tr from-[#0B1F3A]/90 via-[#243D7A]/55 to-[#3747B8]/15" />
+          <div className="absolute bottom-0 left-0 p-6 text-white sm:p-8">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white">Our mission</p>
+            <h2 className="mt-2 max-w-md text-2xl font-extrabold leading-tight text-white">Dependable systems for the way people live and work.</h2>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section className="px-4 py-7 sm:px-6 sm:py-12 lg:px-8">
+      <div className="mx-auto max-w-[1120px]">
+        <div className="text-center">
+          <h2 className="text-3xl font-extrabold tracking-tight">WHAT GUIDES US</h2>
+          <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#3747B8]">OUR VALUES</p>
         </div>
-      </section>
-
-      {/* SECTION 4 – OUR APPROACH (Horizontal 4-Step Timeline) */}
-      <section className="py-16 lg:py-24 bg-white border-y border-[#E6ECF2]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="How We Work"
-            title="Our Approach"
-            description="A structured four-step workflow designed to take projects smoothly from technical enquiry to delivery."
-            className="mb-12"
-          />
-
-          <div className="relative">
-            {/* Connecting horizontal line on desktop */}
-            <div
-              className="hidden lg:block absolute top-8 left-8 right-8 h-[2px] bg-[#E2E8F0]"
-              aria-hidden="true"
-            />
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {OUR_APPROACH_STEPS.map((item) => (
-                <div key={item.step} className="relative flex flex-col">
-                  <div className="relative z-10 w-16 h-16 rounded-lg bg-[#14171C] text-white flex items-center justify-center font-bold text-lg tracking-wider shadow-xs border-4 border-white mb-5">
-                    {item.step}
-                  </div>
-                  <h3 className="text-lg font-bold text-[#14171C]">{item.title}</h3>
-                  <p className="mt-2.5 text-sm text-[#5F6672] leading-relaxed">
-                    {item.description}
-                  </p>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {VALUE_PROPOSITIONS.map((item, index) => {
+            const Icon = valueIcons[index % valueIcons.length];
+            return (
+              <article key={item.id} className="rounded-2xl border border-[#E7EAF2] bg-white p-5 sm:p-6">
+                <div className="flex items-center justify-between">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#EEF0FF] text-[#3747B8]"><Icon className="h-4 w-4" /></span>
+                  <span className="h-2 w-2 rounded-full bg-[#3747B8]" />
                 </div>
-              ))}
-            </div>
-          </div>
+                <h3 className="mt-5 text-base font-bold">{item.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#697184]">{item.description}</p>
+              </article>
+            );
+          })}
         </div>
-      </section>
+      </div>
+    </section>
 
-      {/* SECTION 5 – WHY NOVA */}
-      <section className="py-16 lg:py-24 bg-[#ECEEF0]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-5">
-              <SectionHeading
-                eyebrow="Value Propositions"
-                title="Why Nova Technologies & Trading"
-                description="We align technical product knowledge with dependable B2B service so your team can specify and procure with confidence."
-              />
-              <div className="mt-8">
-                <Button to="/products" variant="primary" size="lg">
-                  Explore Product Catalog
-                  <ArrowRight className="w-4 h-4" />
-                </Button>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {VALUE_PROPOSITIONS.map((item) => {
-                const Icon = VALUE_ICON_MAP[item.icon];
-                return (
-                  <div
-                    key={item.id}
-                    className="bg-white p-6 rounded-lg border border-[#E2E8F0] shadow-2xs"
-                  >
-                    <div className="w-10 h-10 rounded-md bg-[#F95715]/10 text-[#F95715] flex items-center justify-center mb-4">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <h3 className="text-base font-bold text-[#14171C]">{item.title}</h3>
-                    <p className="mt-2 text-sm text-[#5F6672] leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+    <section className="px-4 pb-12 pt-7 sm:px-6 sm:pb-16 sm:pt-12 lg:px-8">
+      <div className="mx-auto flex max-w-[1120px] flex-col gap-6 overflow-hidden rounded-[24px] bg-[#0B1F3A] p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-9">
+        <div className="max-w-xl">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/65">Let’s connect</p>
+          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Have a project in mind?</h2>
+          <p className="mt-2 text-sm leading-relaxed text-white/75">Tell us what you’re looking to build. Our team can help you explore a suitable solution.</p>
         </div>
-      </section>
-
-      {/* SECTION 6 – CTA */}
-      <CTASection
-        eyebrow="Partner With Us"
-        headline="Let's Build Something Connected."
-        description="Speak with our team to discuss product availability, project specifications, or quotation requests."
-        buttonLabel="Contact Our Team"
-        buttonTo="/contact"
-      />
-    </div>
-  );
-};
+        <Link to="/contact" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-[#3545B2] transition-colors hover:bg-[#EEF0FF]">
+          Join our community <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+    </section>
+  </div>
+);

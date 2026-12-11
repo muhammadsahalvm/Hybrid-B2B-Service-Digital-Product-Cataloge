@@ -1,89 +1,73 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { Logo } from './Logo';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
-  { label: 'Products', to: '/products' },
+  { label: 'Products & Services', to: '/products' },
   { label: 'Contact', to: '/contact' },
 ];
 
 export const Navbar: React.FC = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
-  const isHome = location.pathname === '/';
-
-  useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     setMobileOpen(false);
   }, [location.pathname, location.search]);
 
   return (
-    <header
-      className={`${
-        isHome ? 'fixed top-0 left-0 right-0' : 'sticky top-0'
-      } z-40 w-full transition-all duration-300 ${
-        isScrolled || !isHome
-          ? 'bg-[#14171C]/95 backdrop-blur-md border-b border-white/10 shadow-lg'
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E5E7EB]">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <Link
             to="/"
             aria-label="Nova Technologies and Trading Home"
-            className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F95715] rounded"
+            className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] rounded"
           >
-            <Logo variant="dark" />
+            <Logo variant="light" />
           </Link>
 
-          {/* Desktop Navigation — Floating White Pill/Chamfer Bar matching reference */}
-          <nav className="hidden lg:flex items-center" aria-label="Primary Navigation">
-            <div className="flex items-center bg-white p-1.5 pl-5 gap-6 shadow-md chamfer-br-sm">
-              <ul className="flex items-center gap-6">
-                {NAV_LINKS.map((item) => (
-                  <li key={item.to}>
-                    <NavLink
-                      to={item.to}
-                      end={item.to === '/'}
-                      className={({ isActive }) =>
-                        `relative py-1 text-xs font-semibold tracking-wide transition-colors duration-150 ${
-                          isActive
-                            ? 'text-[#F95715]'
-                            : 'text-[#181B20] hover:text-[#F95715]'
-                        }`
-                      }
-                    >
-                      {item.label}
-                    </NavLink>
-                  </li>
-                ))}
-              </ul>
+          {/* Desktop Navigation — Clean white editorial bar matching reference */}
+          <nav className="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
+            <ul className="flex items-center gap-7">
+              {NAV_LINKS.map((item) => (
+                <li key={item.to}>
+                  <NavLink
+                    to={item.to}
+                    end={item.to === '/'}
+                    className={({ isActive }) =>
+                      `py-2 text-sm font-medium transition-colors duration-150 ${
+                        isActive
+                          ? 'text-[#0B1F3A] font-semibold'
+                          : 'text-[#111111] hover:text-[#0B1F3A]'
+                      }`
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
 
+            <div className="flex items-center">
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center px-4 py-2 bg-[#181B20] text-white text-xs font-semibold tracking-wide hover:bg-[#F95715] transition-colors duration-200 chamfer-br-sm"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0B1F3A] text-white text-xs font-semibold hover:bg-[#081529] transition-colors"
               >
-                Get in Touch
+                <span>Enquire Now</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </nav>
 
-          {/* Mobile Hamburger Button */}
+          {/* Mobile Menu Button */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center p-2.5 bg-white text-[#181B20] hover:text-[#F95715] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F95715] chamfer-br-sm"
+            className="lg:hidden inline-flex items-center justify-center p-2.5 rounded-full border border-[#E5E7EB] bg-[#F7F8FA] text-[#111111] hover:border-[#0B1F3A]"
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >
@@ -92,32 +76,31 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-white/10 bg-[#14171C] shadow-xl">
-          <nav className="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-1" aria-label="Mobile Navigation">
+        <div className="lg:hidden border-t border-[#E5E7EB] bg-white shadow-lg">
+          <nav className="max-w-[1240px] mx-auto px-4 sm:px-6 py-4 space-y-1" aria-label="Mobile Navigation">
             {NAV_LINKS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `block px-3.5 py-3 text-sm font-semibold transition-colors ${
+                  `block px-4 py-3 rounded-lg text-sm font-medium ${
                     isActive
-                      ? 'bg-white/10 text-[#F95715]'
-                      : 'text-white/85 hover:bg-white/5 hover:text-white'
+                      ? 'bg-[#F7F8FA] text-[#0B1F3A] font-semibold'
+                      : 'text-[#111111] hover:bg-[#F7F8FA]'
                   }`
                 }
               >
                 {item.label}
               </NavLink>
             ))}
-            <div className="pt-3 mt-3 border-t border-white/10">
+            <div className="pt-3 mt-2 border-t border-[#E5E7EB]">
               <Link
                 to="/contact"
-                className="block w-full text-center px-5 py-3 bg-[#F95715] text-white text-sm font-semibold hover:bg-[#E0480B] transition-colors chamfer-br-sm"
+                className="block w-full text-center px-5 py-3 rounded-full bg-[#0B1F3A] text-white text-sm font-semibold hover:bg-[#081529]"
               >
-                Get in Touch
+                Enquire Now
               </Link>
             </div>
           </nav>

@@ -1,58 +1,38 @@
 @import "tailwindcss";
 
 @theme {
-  --font-heading: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-heading: "Manrope", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 
-  --color-obsidian: #14171C;
-  --color-charcoal: #1D2128;
-  --color-industrial-orange: #F95715;
-  --color-industrial-orange-hover: #E0480B;
+  --color-corporate-blue: #0B1F3A;
+  --color-corporate-hover: #081529;
+  --color-light-blue: #AAB6C4;
+  --color-ink: #111111;
+  --color-muted: #555E6B;
   --color-surface: #FFFFFF;
-  --color-surface-alt: #ECEEF0;
-  --color-ink: #181B20;
-  --color-ink-muted: #5F6672;
+  --color-surface-card: #F7F8FA;
+  --color-border: #E5E7EB;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    color: #181B20;
-    background-color: #ECEEF0;
+    color: #111111;
+    background-color: #FFFFFF;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
+    color: #111111;
     letter-spacing: -0.025em;
   }
-}
-
-/* Signature industrial chamfered corners */
-.chamfer-br {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
-}
-
-.chamfer-br-sm {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
-}
-
-.chamfer-tr {
-  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
-}
-
-.chamfer-bl {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-}
-
-.chamfer-both {
-  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
 }
 
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -60,14 +40,44 @@
   }
 }
 
+@keyframes brandMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.brand-marquee-track {
+  animation: brandMarquee 42s linear infinite;
+}
+
+.home-product-slide {
+  flex: 0 0 100%;
+}
+
+@media (min-width: 640px) {
+  .home-product-slide { flex-basis: calc((100% - 20px) / 2); }
+}
+
+@media (min-width: 1024px) {
+  .home-product-slide { flex-basis: calc((100% - 40px) / 3); }
+}
+
+@media (min-width: 1280px) {
+  .home-product-slide { flex-basis: calc((100% - 60px) / 4); }
+}
+
+.brand-marquee-track:hover,
+.brand-marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-marquee-track { animation: none; }
+}
+
 .animate-fade-up {
-  animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.animate-fade-up-delay-1 {
-  animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
-}
-
-.animate-fade-up-delay-2 {
-  animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }

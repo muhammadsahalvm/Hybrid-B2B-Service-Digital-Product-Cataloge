@@ -24,28 +24,28 @@ type LinkButtonProps = ButtonBaseProps & {
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    'bg-[#F95715] text-white hover:bg-[#E0480B] focus-visible:ring-[#F95715]',
+    'bg-[#0B1F3A] text-white hover:bg-[#081529] focus-visible:ring-[#0B1F3A]',
   secondary:
-    'bg-[#181B20] text-white hover:bg-[#262B33] focus-visible:ring-[#181B20]',
+    'bg-[#111111] text-white hover:bg-[#0B1F3A] focus-visible:ring-[#111111]',
   white:
-    'bg-white text-[#181B20] hover:bg-[#F3F4F6] focus-visible:ring-white',
+    'bg-white text-[#111111] border border-[#E5E7EB] hover:border-[#0B1F3A] hover:text-[#0B1F3A] focus-visible:ring-[#0B1F3A]',
   outline:
-    'border border-[#D1D5DB] bg-white text-[#181B20] hover:border-[#F95715] hover:text-[#F95715] focus-visible:ring-[#F95715]',
+    'border border-[#D1D5DB] bg-white text-[#111111] hover:border-[#0B1F3A] hover:text-[#0B1F3A] focus-visible:ring-[#0B1F3A]',
   'outline-light':
-    'border border-white/30 bg-white/10 text-white hover:bg-white/20 backdrop-blur-xs focus-visible:ring-white',
+    'border border-[#0B1F3A]/40 bg-[#0B1F3A]/10 text-[#081529] hover:bg-[#0B1F3A] hover:text-white focus-visible:ring-[#0B1F3A]',
   ghost:
-    'text-[#F95715] hover:bg-[#F95715]/10 focus-visible:ring-[#F95715]',
+    'text-[#0B1F3A] hover:bg-[#0B1F3A]/10 focus-visible:ring-[#0B1F3A]',
 };
 
 const sizeClasses: Record<Size, string> = {
-  sm: 'px-3.5 py-2 text-xs font-semibold gap-1.5',
-  md: 'px-5 py-2.5 text-sm font-semibold gap-2',
-  lg: 'px-6 py-3.5 text-sm font-semibold gap-2',
+  sm: 'px-4 py-2 text-xs font-semibold gap-1.5 rounded-full',
+  md: 'px-5 py-2.5 text-sm font-semibold gap-2 rounded-full',
+  lg: 'px-6 py-3 text-sm font-semibold gap-2 rounded-full',
 };
 
 export const Button: React.FC<ButtonProps | LinkButtonProps> = (props) => {
   const { variant = 'primary', size = 'md', className = '', children } = props;
-  const classes = `inline-flex items-center justify-center transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+  const classes = `inline-flex items-center justify-center transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:bg-[#E5E7EB] disabled:text-[#6B7280] disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
 
   if ('to' in props && props.to !== undefined) {
     return (

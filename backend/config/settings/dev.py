@@ -1,0 +1,6 @@
+from .base import *  # noqa: F403,F401
+
+DEBUG = True
+SESSION_COOKIE_SECURE = False
+CSRF_COOKIE_SECURE = False
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
